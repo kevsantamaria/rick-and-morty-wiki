@@ -1,4 +1,4 @@
-export interface Root {
+export interface Character {
   id: number
   name: string
   status: string

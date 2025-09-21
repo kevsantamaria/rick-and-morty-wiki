@@ -1,6 +1,5 @@
 import { fetchCharacters } from '@/api/characters/characters';
-import type { Root as Character } from '@/api/characters/types';
-import Image from 'next/image';
+import CharacterCard from '@/components/CharacterCard';
 
 async function Characters() {
   const characters = await fetchCharacters();
@@ -9,16 +8,8 @@ async function Characters() {
     <>
       <h2>Characters</h2>
       <div className="grid grid-cols-4 gap-4">
-        {characters.map((character: Character) => (
-          <div key={character.id}>
-            <Image
-              src={character.image}
-              alt={character.name}
-              width={200}
-              height={200}
-            />
-            <h3>{character.name}</h3>
-          </div>
+        {characters.map((character) => (
+          <CharacterCard key={character.id} character={character} />
         ))}
       </div>
     </>
