@@ -1,9 +1,9 @@
 import api from '@/api/rickandmorty';
 import type { Root } from '@/api/characters/types';
 
-async function fetchCharacters() {
+export async function fetchCharacters() {
   const { data } = await api.get<Root[]>(
-    'https://rickandmortyapi.com/api/character'
+    'https://rickandmortyapi.com/api/character/[1,2,3,4,5,6,7,8,9,10]',
   );
   return data;
 }
