@@ -1,16 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { nunitoSans } from '@/app/fonts'
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,8 +16,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${nunitoSans.className} antialiased`}
       >
+        <header>
+          <nav className="p-4">
+            <h1 className="text-xl font-bold">Rick & Morty Wiki</h1>
+            <ul>
+              <li><Link href="">Characters</Link></li>
+              <li><Link href="">Locations</Link></li>
+              <li><Link href="">Episodes</Link></li>
+            </ul>
+          </nav>
+        </header>
         {children}
       </body>
     </html>
