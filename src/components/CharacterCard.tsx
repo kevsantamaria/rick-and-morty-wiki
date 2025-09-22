@@ -8,8 +8,8 @@ type Props = {
 
 function CharacterCard({ character }: Props) {
   return (
-    <div className="bg-gray-900 flex flex-col rounded gap-2 text-left shadow-sm">
-      <div className="flex gap-4 bg-primary p-4 rounded">
+    <div className="bg-gray-900 flex flex-col rounded gap-2 text-left shadow-sm max-w-[350px]">
+      <div className="flex gap-4 bg-primary p-4 rounded-t">
         <div>
           <Image
             className="rounded-full"
