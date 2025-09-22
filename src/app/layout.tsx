@@ -16,10 +16,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${nunitoSans.className}`}>
-        <header className='border-b-2 border-gray-300'>
+        <header className='border-b border-gray-300'>
           <NavBar />
         </header>
-        {children}
+        <main className='max-w-7xl mx-auto p-4'>
+          {children}
+        </main>
       </body>
     </html>
   );

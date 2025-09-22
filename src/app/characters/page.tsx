@@ -6,8 +6,8 @@ async function Characters() {
 
   return (
     <>
-      <h2>Characters</h2>
-      <div className="grid grid-cols-4 gap-4">
+      <h2 className='text-xl font-bold m-4 mb-7'>Characters</h2>
+      <div className="grid [grid-template-columns:repeat(auto-fit,minmax(250px,1fr))] gap-4">
         {characters.map((character) => (
           <CharacterCard key={character.id} character={character} />
         ))}

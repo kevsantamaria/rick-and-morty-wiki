@@ -1,9 +1,7 @@
-import React from 'react'
-
-function Episodes() {
+function Locations() {
   return (
-    <div>Episodes</div>
+    <div>Locations</div>
   )
 }
 
-export default Episodes
+export default Locations

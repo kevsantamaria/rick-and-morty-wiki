@@ -1,12 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: 79 70 229;
-  --color-secondary: 168 85 247;
+  --color-primary: #3d257e;
+  --color-secondary: #e97f28;
   
-  --breakpoint-sm: 40rem;
-  --breakpoint-md: 48rem;
-  --breakpoint-lg: 64rem;
+  --color-foreground-gray: #bfbfbf;
 }
 
 @layer base {
