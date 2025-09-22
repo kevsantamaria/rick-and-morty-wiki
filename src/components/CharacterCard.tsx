@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link'
 import type { Character } from '@/api/characters/types';
 import CharacterStatus from '@/components/CharacterStatus';
 
@@ -8,7 +9,7 @@ type Props = {
 
 function CharacterCard({ character }: Props) {
   return (
-    <div className="bg-gray-900 flex flex-col rounded gap-2 text-left shadow-sm max-w-[350px]">
+    <div className="bg-gray-900 flex flex-col rounded gap-2 text-left shadow-sm">
       <div className="flex gap-4 bg-primary p-4 rounded-t">
         <div>
           <Image
@@ -20,7 +21,9 @@ function CharacterCard({ character }: Props) {
           />
         </div>
         <div className="flex flex-col justify-start items-left">
-          <h3 className="font-bold">{character.name}</h3>
+          <Link href={`/characters/${character.id}`}>
+              <h3 className="font-bold hover:text-secondary transition-colors duration-100">{character.name}</h3>
+          </Link>
           <div className="text-foreground-gray flex items-center justify-left gap-1 text-sm">
             <CharacterStatus status={character.status} />
             <span>{character.status}</span>

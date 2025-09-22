@@ -8,7 +8,11 @@ interface Props {
 async function SingleCharacter({ params }: Props) {
   const character = await fetchCharacterById(params.characterId);
 
-  return <CharacterCard character={character} />;
+  return (
+    <div className='flex items-center justify-center'>
+      <CharacterCard character={character} />
+    </div>
+  );
 }
 
 export default SingleCharacter;
