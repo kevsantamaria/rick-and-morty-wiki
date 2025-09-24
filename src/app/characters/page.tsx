@@ -1,7 +1,7 @@
 import { fetchCharacters } from '@/api/characters/characters';
 import CharacterCard from '@/components/CharacterCard';
 import Search from '@/components/Search';
-import Link from 'next/link';
+import Pagination from '@/components/Pagination';
 
 interface Props {
   searchParams?: { name?: string; page?: string };
@@ -9,12 +9,12 @@ interface Props {
 
 async function Characters({ searchParams }: Props) {
   const currentPage = searchParams?.page ? Number(searchParams.page) : 1;
+
   const data = await fetchCharacters(currentPage);
+
   const characters = data.results;
   const info = data.info;
-
-  const nextPage = currentPage < info.pages ? currentPage + 1 : null;
-  const prevPage = currentPage > 1 ? currentPage - 1 : null;
+  const numOfPages = info.pages; // Total pages
 
   return (
     <>
@@ -28,28 +28,8 @@ async function Characters({ searchParams }: Props) {
         ))}
       </div>
 
-      <div className="flex justify-center items-center gap-4 mt-6">
-        {prevPage && (
-          <Link
-            href={`?page=${prevPage}`}
-            className="font-bold px-5 py-2 bg-secondary text-gray-300 rounded cursor-pointer hover:bg-gray-300 hover:text-secondary transition-colors duration-100"
-          >
-            Previous
-          </Link>
-        )}
-
-        {nextPage && (
-          <Link
-            href={`?page=${nextPage}`}
-            className="font-bold px-5 py-2 bg-secondary text-gray-300 rounded cursor-pointer hover:bg-gray-300 hover:text-secondary transition-colors duration-100"
-          >
-            Next
-          </Link>
-        )}
-      </div>
-      <div>
-        <span className='bg-gray-300 text-secondary p-2 rounded font-bold'>{`${currentPage} / ${info.pages}`}</span>
-      </div>
+      {/* Pagination */}
+      <Pagination currentPage={currentPage} numOfPages={numOfPages} />
     </>
   );
 }
