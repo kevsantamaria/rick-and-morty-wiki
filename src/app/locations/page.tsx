@@ -8,13 +8,13 @@ interface Props {
 }
 
 async function Locations({ searchParams }: Props) {
-  const currentPage = searchParams?.page ? Number(searchParams?.page) : 1;
+  const currentPage = searchParams?.page ? Number(searchParams.page) : 1;
 
   const data = await fetchLocations(currentPage);
 
   const locations = data.results;
   const info = data.info;
-  const numOfPages = info.pages;
+  const numOfPages = info.pages; // Total pages
 
   return (
     <>
@@ -27,6 +27,7 @@ async function Locations({ searchParams }: Props) {
           <LocationCard key={location.id} location={location} />
         ))}
       </div>
+      
       <Pagination currentPage={currentPage} numOfPages={numOfPages} />
     </>
   );

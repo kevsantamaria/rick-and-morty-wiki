@@ -1,7 +1,7 @@
 import { fetchCharacters } from '@/api/characters/characters';
 import CharacterCard from '@/components/CharacterCard';
-import Search from '@/components/Search';
 import Pagination from '@/components/Pagination';
+import Search from '@/components/Search';
 
 interface Props {
   searchParams?: { name?: string; page?: string };
