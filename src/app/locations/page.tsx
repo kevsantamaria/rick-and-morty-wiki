@@ -4,16 +4,19 @@ import Pagination from '@/components/Pagination';
 import Search from '@/components/Search';
 
 interface Props {
-  searchParams?: { name?: string; page?: string };
+  searchParams: { [key: string]: string | string[] | undefined };
 }
 
 async function Locations({ searchParams }: Props) {
-  const currentPage = searchParams?.page ? Number(searchParams.page) : 1;
+  const currentPage = searchParams.page ? Number(searchParams.page) : 1;
+  const searchName = Array.isArray(searchParams.name) // Verify if is an array
+    ? searchParams.name[0] // take the position '0'
+    : searchParams.name ?? ''; // use the string normally or return an empty string
 
-  const data = await fetchLocations(currentPage);
+  const data = await fetchLocations(currentPage, searchName);
 
-  const locations = data.results;
-  const info = data.info;
+  const locations = data.results || [];
+  const info = data.info || { pages: 1 };
   const numOfPages = info.pages; // Total pages
 
   return (
@@ -27,11 +30,10 @@ async function Locations({ searchParams }: Props) {
           <LocationCard key={location.id} location={location} />
         ))}
       </div>
-      
+
       <Pagination currentPage={currentPage} numOfPages={numOfPages} />
     </>
   );
 }
-
 
 export default Locations;

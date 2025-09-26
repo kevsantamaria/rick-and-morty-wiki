@@ -8,14 +8,15 @@ interface Props {
 }
 
 async function Characters({ searchParams }: Props) {
-
   const currentPage = searchParams.page ? Number(searchParams.page) : 1;
-  const searchName = Array.isArray(searchParams.name) ? searchParams.name[0] : searchParams.name ?? '';
+  const searchName = Array.isArray(searchParams.name) // Verify if is an array
+    ? searchParams.name[0] // take the position '0'
+    : searchParams.name ?? ''; // use the string normally or return an empty string
 
   const data = await fetchCharacters(currentPage, searchName);
 
   const characters = data.results || [];
-  const info = data.info || {pages: 1};
+  const info = data.info || { pages: 1 };
 
   const numOfPages = info.pages; // Total pages
 
