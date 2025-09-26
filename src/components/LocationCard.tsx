@@ -1,13 +1,29 @@
-import {Location} from '@/api/locations/types'
+import { Location } from '@/api/locations/types';
+import { Planet } from '@/components/Icons';
 
 interface Props {
-    location: Location
+  location: Location;
 }
 
-function LocationCard({location}: Props) {
+function LocationCard({ location }: Props) {
   return (
-    <div>{location.name}</div>
-  )
+    <div className="bg-gray-900 flex flex-col rounded gap-2 text-left shadow-sm p-4">
+      <h3 className="flex gap-2 font-bold hover:text-secondary transition-colors duration-100">
+        <Planet />
+        {location.name}
+      </h3>
+      <div className="flex flex-col gap-1">
+        <div className="flex flex-col">
+          <span className="text-foreground-gray text-sm">Dimension:</span>
+          <span>{location.dimension}</span>
+        </div>
+        <div className="flex flex-col">
+          <span className="text-foreground-gray text-sm">Type:</span>
+          <span>{location.type}</span>
+        </div>
+      </div>
+    </div>
+  );
 }
 
-export default LocationCard
+export default LocationCard;

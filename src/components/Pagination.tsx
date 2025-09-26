@@ -1,4 +1,7 @@
+'use client'
+
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 
 interface Props {
   currentPage: number;
@@ -6,15 +9,24 @@ interface Props {
 }
 
 function Pagination({ currentPage, numOfPages }: Props) {
+  const searchParams = useSearchParams();
+  const params = new URLSearchParams(searchParams)
+
   const nextPage = currentPage < numOfPages ? currentPage + 1 : null;
   const prevPage = currentPage > 1 ? currentPage - 1 : null;
+
+  const createPageUrl = (page: number) => {
+    const params = new URLSearchParams(searchParams);
+    params.set('page', String(page));
+    return `?${params.toString()}`;
+  };
   
   return (
 <>
     <div className="flex justify-center items-center gap-4 mt-6">
       {prevPage && (
         <Link
-          href={`?page=${prevPage}`}
+          href={createPageUrl(prevPage)}
           className="font-bold px-5 py-2 bg-secondary text-gray-300 rounded cursor-pointer hover:bg-gray-300 hover:text-secondary transition-colors duration-100"
         >
           Previous
@@ -23,7 +35,7 @@ function Pagination({ currentPage, numOfPages }: Props) {
 
       {nextPage && (
         <Link
-          href={`?page=${nextPage}`}
+          href={createPageUrl(nextPage)}
           className="font-bold px-5 py-2 bg-secondary text-gray-300 rounded cursor-pointer hover:bg-gray-300 hover:text-secondary transition-colors duration-100"
         >
           Next

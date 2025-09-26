@@ -1,43 +1,53 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 
 interface Props {
   placeholder: string;
-  paramKey: string;
+  paramKey: string; // "name"
 }
 
-function Search({ placeholder, paramKey = 'name' }: Props) {
+function Search({ placeholder, paramKey }: Props) {
   const searchParams = useSearchParams();
-  const { replace } = useRouter();
   const pathname = usePathname();
+  const { replace } = useRouter();
 
   const [term, setTerm] = useState(searchParams.get(paramKey) ?? '');
 
-  const handleSearch = (term: string) => {
-    const params = new URLSearchParams(searchParams);
+  useEffect(() => {
+    setTerm(searchParams.get(paramKey) ?? '');
+  }, [searchParams, paramKey])
 
-    if (term) {
-      params.set(paramKey, term);
+  const handleSearch = (value: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    
+    if (value) {
+      params.set(paramKey, value);
     } else {
       params.delete(paramKey);
     }
+
+    params.delete('page')
     replace(`${pathname}?${params.toString()}`);
+    setTerm('')
+    
   };
 
+  
   return (
     <div className="flex gap-4">
       <input
         value={term}
         onChange={(e) => setTerm(e.target.value)}
+        onKeyDown={(e) => e.key === 'Enter' && handleSearch(term)}
         type="text"
         placeholder={placeholder}
-        className="border-1 border-gray-500 bg-gray-900 rounded min-w-60 p-1"
+        className="border-1 border-gray-500 bg-gray-900 w-full rounded p-1"
       />
       <button
         className="font-bold px-5 py-2 bg-secondary text-gray-300 rounded cursor-pointer hover:bg-gray-300 hover:text-secondary transition-colors duration-100"
-        onClick={() => handleSearch}
+        onClick={() => handleSearch(term)}
       >
         Search
       </button>

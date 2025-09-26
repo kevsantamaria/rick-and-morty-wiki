@@ -38,7 +38,7 @@ function CharacterCard({ character }: Props) {
           <span>{character.location.name}</span>
         </div>
         <div className="flex flex-col">
-          <span className="text-foreground-gray text-sm">First seen in:</span>
+          <span className="text-foreground-gray text-sm">Origin:</span>
           <span>{character.origin.name}</span>
         </div>
       </div>

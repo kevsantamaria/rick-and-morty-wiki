@@ -4,16 +4,19 @@ import Pagination from '@/components/Pagination';
 import Search from '@/components/Search';
 
 interface Props {
-  searchParams?: { name?: string; page?: string };
+  searchParams: { [key: string]: string | string[] | undefined };
 }
 
 async function Characters({ searchParams }: Props) {
-  const currentPage = searchParams?.page ? Number(searchParams.page) : 1;
 
-  const data = await fetchCharacters(currentPage);
+  const currentPage = searchParams.page ? Number(searchParams.page) : 1;
+  const searchName = Array.isArray(searchParams.name) ? searchParams.name[0] : searchParams.name ?? '';
 
-  const characters = data.results;
-  const info = data.info;
+  const data = await fetchCharacters(currentPage, searchName);
+
+  const characters = data.results || [];
+  const info = data.info || {pages: 1};
+
   const numOfPages = info.pages; // Total pages
 
   return (
