@@ -10,8 +10,8 @@ type Props = {
 function CharacterCard({ character }: Props) {
   return (
     <div className="bg-gray-900 flex flex-col rounded gap-2 text-left shadow-sm">
-      <div className="flex gap-4 bg-primary p-4 rounded-t">
-        <div>
+      <div className="flex gap-4 bg-primary p-4 rounded-t h-26">
+        <div className='flex-shrink-0'>
           <Image
             className="rounded-full"
             src={character.image}
@@ -20,7 +20,7 @@ function CharacterCard({ character }: Props) {
             height={70}
           />
         </div>
-        <div className="flex flex-col justify-start items-left">
+        <div className="flex flex-col justify-start items-start">
           <Link href={`/characters/${character.id}`}>
               <h3 className="font-bold hover:text-secondary transition-colors duration-100">{character.name}</h3>
           </Link>

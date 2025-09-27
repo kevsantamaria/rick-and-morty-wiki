@@ -43,7 +43,8 @@ function Search({ placeholder, paramKey }: Props) {
         onKeyDown={(e) => e.key === 'Enter' && handleSearch(term)}
         type="text"
         placeholder={placeholder}
-        className="border-1 border-gray-500 bg-gray-900 w-full rounded p-1"
+        spellCheck="false"
+        className="border-1 border-gray-500 bg-gray-900 w-full rounded p-1 focus:outline-primary selection:bg-secondary"
       />
       <button
         className="font-bold px-5 py-2 bg-secondary text-gray-300 rounded cursor-pointer hover:bg-gray-300 hover:text-secondary transition-colors duration-100"

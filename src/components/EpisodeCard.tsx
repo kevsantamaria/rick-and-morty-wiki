@@ -17,11 +17,11 @@ function EpisodeCard({ episode }: Props) {
       </Link>
       <div className="flex flex-col gap-1">
         <div className="flex flex-col">
-          <span className="text-foreground-gray text-sm">Dimension:</span>
+          <span className="text-foreground-gray text-sm">Chapter:</span>
           <span>{episode.episode}</span>
         </div>
         <div className="flex flex-col">
-          <span className="text-foreground-gray text-sm">Type:</span>
+          <span className="text-foreground-gray text-sm">Air Date:</span>
           <span>{episode.air_date}</span>
         </div>
       </div>

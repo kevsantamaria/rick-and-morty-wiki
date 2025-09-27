@@ -16,7 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body className={`${nunitoSans.className}`}>
-        <header className='border-b border-gray-300'>
+        <header className='border-b-4 border-gray-300 rounded-2xl'>
           <NavBar />
         </header>
         <main className='max-w-7xl mx-auto p-4'>
