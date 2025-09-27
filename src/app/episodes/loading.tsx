@@ -1,9 +1,7 @@
-import React from 'react'
+import Loading from '@/components/Loading'
 
-function Loading() {
+export default function LoadingEpisodes() {
   return (
-    <div>Loading...</div>
+    <Loading/>
   )
 }
-
-export default Loading
