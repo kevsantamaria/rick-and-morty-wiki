@@ -17,5 +17,5 @@ export interface Info {
 
 export interface EpisodeResponse {
   info: Info;
-  results: Episode;
+  results: Episode[];
 }

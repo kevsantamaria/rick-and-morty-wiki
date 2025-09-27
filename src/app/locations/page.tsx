@@ -17,8 +17,7 @@ async function Locations({ searchParams }: Props) {
   const data = await fetchLocations(currentPage, searchName);
 
   const locations = data.results || [];
-  const info = data.info || { pages: 1 };
-  const numOfPages = info.pages; // Total pages
+  const numOfPages = data.info.pages || 1; // Total pages
 
   return (
     <>

@@ -1,8 +1,8 @@
 import type { EpisodeResponse, Episode } from '@/api/episodes/types';
 
 export async function fetchEpisodes(
-  name?: string,
-  page?: number
+  page?: number,
+  name?: string
 ): Promise<EpisodeResponse> {
   const params = new URLSearchParams();
 
@@ -13,8 +13,8 @@ export async function fetchEpisodes(
     `https://rickandmortyapi.com/api/episode/?${params.toString()}`
   );
   if (!res.ok) throw new Error('Error fetching episodes');
+  
   const data: EpisodeResponse = await res.json();
-
   return data;
 }
 

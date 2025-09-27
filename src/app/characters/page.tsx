@@ -9,6 +9,7 @@ interface Props {
 
 async function Characters({ searchParams }: Props) {
   const params = await searchParams
+
   const currentPage = params.page ? Number(params.page) : 1;
   const searchName = Array.isArray(params.name) // Verify if is an array
     ? params.name[0] // take the position '0'
@@ -17,9 +18,7 @@ async function Characters({ searchParams }: Props) {
   const data = await fetchCharacters(currentPage, searchName);
 
   const characters = data.results || [];
-  const info = data.info || { pages: 1 };
-
-  const numOfPages = info.pages; // Total pages
+  const numOfPages = data.info.pages || 1; // Total pages
 
   return (
     <>
