@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, X } from '@/components/Icons';
+import { IconMenu, IconX } from '@tabler/icons-react';
 
 function NavBar() {
   const pathname = usePathname();
@@ -59,7 +59,7 @@ function NavBar() {
 
       {/* Burger button */}
       <button onClick={() => setIsOpen(!isOpen)} className="md:hidden flex">
-        {isOpen ? <X /> : <Menu />}
+        {isOpen ? <IconX /> : <IconMenu />}
       </button>
 
       {/* Dropdown */}

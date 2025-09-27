@@ -1,4 +1,4 @@
-import { MoodSmile, MoodSadDizzy, QuestionMark } from '@/components/Icons';
+import { IconMoodSmile, IconMoodSadDizzy, IconQuestionMark } from '@tabler/icons-react';
 
 interface Props {
     status: string;
@@ -7,11 +7,11 @@ interface Props {
 function CharacterStatus({ status }: Props) {
     switch (status) {
         case "Alive":
-            return <span className="text-green-500"><MoodSmile/></span>;
+            return <span className="text-green-500"><IconMoodSmile/></span>;
         case "Dead":
-            return <span className="text-red-500"><MoodSadDizzy/></span>;
+            return <span className="text-red-500"><IconMoodSadDizzy/></span>;
         default:
-            return <span className="text-gray-400"><QuestionMark/></span>;
+            return <span className="text-gray-400"><IconQuestionMark/></span>;
     }
 }
 
