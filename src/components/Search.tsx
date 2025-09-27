@@ -36,7 +36,7 @@ function Search({ placeholder, paramKey }: Props) {
 
   
   return (
-    <div className="flex gap-4">
+    <div className="flex gap-4 sm:min-w-100">
       <input
         value={term}
         onChange={(e) => setTerm(e.target.value)}

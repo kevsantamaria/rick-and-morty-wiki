@@ -4,14 +4,15 @@ import Pagination from '@/components/Pagination';
 import Search from '@/components/Search';
 
 interface Props {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 async function Characters({ searchParams }: Props) {
-  const currentPage = searchParams.page ? Number(searchParams.page) : 1;
-  const searchName = Array.isArray(searchParams.name) // Verify if is an array
-    ? searchParams.name[0] // take the position '0'
-    : searchParams.name ?? ''; // use the string normally or return an empty string
+  const params = await searchParams
+  const currentPage = params.page ? Number(params.page) : 1;
+  const searchName = Array.isArray(params.name) // Verify if is an array
+    ? params.name[0] // take the position '0'
+    : params.name ?? ''; // use the string normally or return an empty string
 
   const data = await fetchCharacters(currentPage, searchName);
 
@@ -22,9 +23,9 @@ async function Characters({ searchParams }: Props) {
 
   return (
     <>
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col justify-between items-center mb-4 md:mb-0 md:items-baseline md:flex-row">
         <h2 className="text-xl font-bold m-4 mb-7">Characters</h2>
-        <Search placeholder="Searching character" paramKey="name" />
+        <Search placeholder="Rick Sanchez" paramKey="name" />
       </div>
       <div className="grid [grid-template-columns:repeat(auto-fit,minmax(250px,1fr))] gap-4">
         {characters.map((character) => (
