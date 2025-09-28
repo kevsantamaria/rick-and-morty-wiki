@@ -18,7 +18,7 @@ export default async function Home() {
       <p className="text-left text-pretty">
         This project is dedicated to learning and experimenting with{' '}
         <span className="font-bold">Next.js 15</span>. The core objective is to
-        build a functional application while deeply understanding the concepts,
+        build a functional application while gaining a deep understanding of the concepts,
         features, and best practices introduced in this framework.
       </p>
       <div className="mt-4 grid [grid-template-columns:repeat(auto-fit,minmax(250px,1fr))] gap-4">
