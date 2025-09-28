@@ -26,12 +26,12 @@ export default async function Home() {
           <CharacterCard key={randomCharacter.id} character={randomCharacter} />
         ))}
       </div>
-      <div className="mt-4 flex items-baseline justify-center gap-4">
+      <div className="mt-4 flex items-baseline justify-center gap-2 sm:gap-8">
         {linkValues.map((value) => (
           <Link
           key={value.text}
             href={value.url}
-            className="font-bold px-5 py-2 bg-secondary text-gray-300 rounded cursor-pointer hover:bg-gray-300 hover:text-secondary transition-colors duration-100"
+            className="font-bold px-4 py-2 bg-secondary text-gray-300 rounded cursor-pointer hover:bg-gray-300 hover:text-secondary transition-colors duration-100"
           >
             {value.text}
           </Link>
